@@ -1,42 +1,49 @@
 // Navbar scroll effect
 const navbar = document.getElementById('navbar');
 
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-});
+if (navbar) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+}
 
 
 // Mobile menu toggle
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
-menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
 
-    const icon = menuToggle.querySelector('i');
-
-    if (navLinks.classList.contains('active')) {
-        icon.classList.remove('fa-bars');
-        icon.classList.add('fa-times');
-    } else {
-        icon.classList.remove('fa-times');
-        icon.classList.add('fa-bars');
-    }
-});
-
-
-// Close mobile menu when clicking a link
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        menuToggle.querySelector('i').classList.remove('fa-times');
-        menuToggle.querySelector('i').classList.add('fa-bars');
+        const icon = menuToggle.querySelector('i');
+        if (icon) {
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
     });
-});
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    });
+}
 
 
 // Intersection Observer for fade-in animations
@@ -58,14 +65,15 @@ document.querySelectorAll('.fade-in').forEach(el => {
 });
 
 
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+// Smooth scroll for anchor links (excluyendo #blog)
+document.querySelectorAll('a[href^="#"]:not([href="#blog"])').forEach(anchor => {
     anchor.addEventListener('click', function(event) {
-        event.preventDefault();
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
 
-        const target = document.querySelector(this.getAttribute('href'));
-
+        const target = document.querySelector(href);
         if (target) {
+            event.preventDefault();
             target.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'
@@ -78,15 +86,61 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // Formulario de contacto
 const contactForm = document.getElementById('contactForm');
 
-contactForm.addEventListener('submit', function(event) {
-    event.preventDefault();
+if (contactForm) {
+    contactForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('¡Gracias por tu mensaje! Te contactaré pronto.');
+    });
+}
 
-    alert('¡Gracias por tu mensaje! Te contactaré pronto.');
-});
 
-//mensaje video aun no disponible
+// Mensaje video aún no disponible
 const btnDemoRpa = document.getElementById("btnDemoRpa");
 
-btnDemoRpa.addEventListener("click", function () {
-    alert("🎥 Video aún no disponible.");
+if (btnDemoRpa) {
+    btnDemoRpa.addEventListener("click", function () {
+        alert("🎥 Video aún no disponible.");
+    });
+}
+
+
+// Modal Blog en Mantenimiento
+document.addEventListener("DOMContentLoaded", () => {
+    const blogLink = document.getElementById("blogLink");
+    const blogModal = document.getElementById("blogModal");
+    const closeBlogModal = document.getElementById("closeBlogModal");
+
+    if (!blogLink || !blogModal || !closeBlogModal) return;
+
+    const openModal = (e) => {
+        e.preventDefault();
+        blogModal.classList.add("active");
+        blogModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        if (navLinks) {
+            navLinks.classList.remove("active");
+        }
+    };
+
+    const closeModal = () => {
+        blogModal.classList.remove("active");
+        blogModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    };
+
+    blogLink.addEventListener("click", openModal);
+    closeBlogModal.addEventListener("click", closeModal);
+
+    blogModal.addEventListener("click", (e) => {
+        if (e.target === blogModal) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && blogModal.classList.contains("active")) {
+            closeModal();
+        }
+    });
 });
