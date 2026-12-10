@@ -144,3 +144,26 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+const openToroModal =
+    document.getElementById('openToroModal');
+
+const toroModal =
+    document.getElementById('toroModal');
+
+const closeToroModal =
+    document.getElementById('closeToroModal');
+
+openToroModal.addEventListener('click', () => {
+    toroModal.classList.add('active');
+});
+
+closeToroModal.addEventListener('click', () => {
+    toroModal.classList.remove('active');
+});
+
+toroModal.addEventListener('click', (e) => {
+    if (e.target === toroModal) {
+        toroModal.classList.remove('active');
+    }
+});

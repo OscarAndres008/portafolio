@@ -273,12 +273,11 @@
             <span class="tag">Bootstrap</span>
         </div>
         <div class="project-buttons">
-            <a href="https://toro-forrajero.duckdns.org/"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn btn-primary">
-                <i class="fas fa-external-link-alt"></i> Ver proyecto
-            </a>
+            <button type="button"
+                    class="btn btn-primary"
+                    id="openToroModal">
+                    <i class="fas fa-circle-info"></i> Más información
+            </button>
         </div>
     </div> <!-- cierra project-content -->
 </div> <!-- cierra project-card -->
@@ -322,7 +321,7 @@
                                     class="btn btn-primary">
 
                                 <i class="fas fa-external-link-alt"></i>
-                                    Ver proyecto
+                                Más información
 
                                 </a>
 
@@ -568,7 +567,64 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Modal Toro Forrajero -->
+<div class="modal-overlay" id="toroModal">
+    <div class="modal-content">
+
+        <button class="modal-close" id="closeToroModal">
+            &times;
+        </button>
+
+        <div class="modal-grid">
+
+            <!-- Texto -->
+            <div class="modal-info">
+                <h2>Toro Forrajero</h2>
+                <h3>E-commerce</h3>
+
+               
+
+                <h4>Mi Rol</h4>
+
+                <p>
+                    Desarrollador Full Stack encargado de la
+                    arquitectura, diseño responsivo e integración
+                    de la base de datos para la gestión eficiente
+                    del catálogo y ventas.
+                </p>
+
+             
+
+                <h4>Desafíos</h4>
+
+                <p>
+                    Optimizar la navegación para usuarios con
+                    baja conectividad e integrar un sistema
+                    ágil para la consulta de inventarios.
+                </p>
+
+                <h4>Impacto</h4>
+
+                <p>
+                    Facilita el proceso de compra directa para
+                    ganaderos y productores, modernizando la
+                    comercialización del sector.
+                </p>
+
+            </div>
+
+            <!-- Imagen -->
+            <div class="modal-image">
+                <img src="Imagenes/Toro-principal.png"
+                     alt="Toro Forrajero">
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
    
 </body>
 </html>
