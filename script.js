@@ -167,3 +167,26 @@ toroModal.addEventListener('click', (e) => {
         toroModal.classList.remove('active');
     }
 });
+
+const openGilMoraModal =
+    document.getElementById("openGilMoraModal");
+
+const gilMoraModal =
+    document.getElementById("gilMoraModal");
+
+const closeGilMoraModal =
+    document.getElementById("closeGilMoraModal");
+
+openGilMoraModal.addEventListener("click", () => {
+    gilMoraModal.classList.add("active");
+});
+
+closeGilMoraModal.addEventListener("click", () => {
+    gilMoraModal.classList.remove("active");
+});
+
+gilMoraModal.addEventListener("click", (e) => {
+    if (e.target === gilMoraModal) {
+        gilMoraModal.classList.remove("active");
+    }
+});

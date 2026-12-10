@@ -276,7 +276,10 @@
             <button type="button"
                     class="btn btn-primary"
                     id="openToroModal">
-                    <i class="fas fa-circle-info"></i> Más información
+
+                <i class="fas fa-circle-info"></i>
+                Más información
+
             </button>
         </div>
     </div> <!-- cierra project-content -->
@@ -306,7 +309,7 @@
                     <div class="project-tags">
                         <span class="tag">HTML</span>
                         <span class="tag">CSS</span>
-                        <span class="tag">JavaScript</span>
+                        
                         <span class="tag">Bootstrap</span>
                         <span class="tag">Git</span>
                         <span class="tag">GitHub</span>
@@ -315,26 +318,18 @@
                     <div class="project-buttons">
 
                             <!-- Ver proyecto -->
-                            <a href="https://gmlegacy.netlify.app/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                    class="btn btn-primary">
+                          <button
+                                type="button"
+                                class="btn btn-primary"
+                                id="openGilMoraModal">
 
-                                <i class="fas fa-external-link-alt"></i>
+                                <i class="fas fa-circle-info"></i>
                                 Más información
 
-                                </a>
+                            </button>
 
                 <!-- Ver código -->
-                <a href="https://github.com/OscarAndres008/Hackaton_1"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline">
-
-                    <i class="fab fa-github"></i>
-                    Ver código
-
-                        </a>
+                
 
                         </div>
 
@@ -634,6 +629,85 @@
         </div>
 
     </div>
+</div>
+
+<!-- Modal Gil Mora -->
+<div class="modal-overlay" id="gilMoraModal">
+
+    <div class="modal-content">
+
+        <button class="modal-close" id="closeGilMoraModal">
+            &times;
+        </button>
+
+        <div class="modal-grid">
+
+            <!-- Información -->
+            <div class="modal-info">
+
+                <h2>Gil Mora</h2>
+                <h3>Landing Page - Hackathon</h3>
+
+                <h4>Mi Rol</h4>
+
+                <p>
+                    Participé en el desarrollo frontend de una landing page
+                    creada durante un hackathon, contribuyendo en la
+                    implementación de interfaces responsivas y en la
+                    estructura visual del sitio.
+                </p>
+
+                <h4>Desafíos</h4>
+
+                <p>
+                    Construir una interfaz atractiva y funcional en un
+                    tiempo limitado, trabajando de manera colaborativa
+                    bajo un entorno de alta presión.
+                </p>
+
+                <h4>Impacto</h4>
+
+                <p>
+                    El proyecto permitió presentar de forma clara la
+                    propuesta del negocio, aplicando buenas prácticas
+                    de diseño web y trabajo en equipo.
+                </p>
+
+            </div>
+
+            <!-- Imagen -->
+            <div class="modal-image">
+
+                <img src="Imagenes/Gil mora.png"
+                     alt="Landing Page Gil Mora">
+
+                <a href="https://gmlegacy.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="repo-btn">
+
+                        <i class="fas fa-globe"></i>
+                        Ver Proyecto
+
+                </a>
+
+
+                <a href="https://github.com/OscarAndres008/Hackaton_1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="repo-btn">
+
+                    <i class="fab fa-github"></i>
+                    Ver Repositorio
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
 
 <script src="script.js"></script>

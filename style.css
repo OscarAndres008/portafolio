@@ -1446,6 +1446,14 @@ body {
     transition:0.3s ease;
 }
 
+.repo-btn{
+    width: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
 .repo-btn:hover{
     background:#00b894;
     transform:translateY(-2px);
